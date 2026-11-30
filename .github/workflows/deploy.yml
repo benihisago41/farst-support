@@ -31,7 +31,12 @@ jobs:
             bun run build --base=/"$REPO"/
           fi
       - name: SPA fallback for GitHub Pages
-        run: cp dist/index.html dist/404.html
+        run: |
+          cp dist/index.html dist/404.html
+          # 各ページを実ファイルとして置き、200 で返るようにする
+          for page in support privacy terms; do
+            mkdir -p "dist/$page" && cp dist/index.html "dist/$page/index.html"
+          done
       - name: Deploy
         uses: peaceiris/actions-gh-pages@v4
         with:
