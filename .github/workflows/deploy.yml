@@ -9,6 +9,8 @@ permissions:
   contents: read
   pages: write
   id-token: write
+  # Lets configure-pages turn Pages on with the "GitHub Actions" source on the first run.
+  administration: write
 
 concurrency:
   group: pages
